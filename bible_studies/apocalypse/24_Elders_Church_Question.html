@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 24 Elders: Do They Represent the Church?</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-tertiary: #383838;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --accent: #4a9eff;
+            --accent-light: #6db3ff;
+            --accent-green: #4ade80;
+            --accent-yellow: #fbbf24;
+            --accent-red: #f87171;
+            --accent-orange: #fb923c;
+            --border: #404040;
+            --quote-bg: #252525;
+            --quote-border: #4a9eff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: var(--accent-light);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: var(--accent-light);
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: var(--accent);
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: var(--text-primary);
+            font-size: 1.1em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        em {
+            color: var(--accent-light);
+            font-style: italic;
+        }
+        
+        blockquote {
+            background-color: var(--quote-bg);
+            border-left: 4px solid var(--quote-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--text-primary);
+        }
+        
+        .verse-ref {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .highlight-box {
+            background-color: var(--bg-tertiary);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .success-box {
+            background-color: rgba(74, 222, 128, 0.1);
+            border-left: 4px solid var(--accent-green);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background-color: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box {
+            background-color: rgba(74, 158, 255, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .danger-box {
+            background-color: rgba(248, 113, 113, 0.1);
+            border-left: 4px solid var(--accent-red);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .checkmark {
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .cross {
+            color: var(--accent-red);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .question {
+            color: var(--accent-orange);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .evidence-card {
+            background-color: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            transition: border-color 0.3s;
+        }
+        
+        .evidence-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .evidence-card h4 {
+            color: var(--accent-light);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .for-against {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .for-card {
+            background-color: rgba(74, 222, 128, 0.1);
+            border: 2px solid var(--accent-green);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .against-card {
+            background-color: rgba(248, 113, 113, 0.1);
+            border: 2px solid var(--accent-red);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .for-card h3,
+        .against-card h3 {
+            margin-top: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: var(--bg-tertiary);
+        }
+        
+        th {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+        
+        td {
+            padding: 12px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.1) 0%, rgba(74, 222, 128, 0.1) 100%);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            h3 {
+                font-size: 1.2em;
+            }
+            
+            .for-against {
+                grid-template-columns: 1fr;
+            }
+            
+            .evidence-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The 24 Elders in Revelation: Do They Represent the Church?</h1>
+        
+        <div class="highlight-box">
+            <h3>The Central Question</h3>
+            <p>Pre-tribulation rapture advocates often argue that the 24 elders in Revelation 4:4 represent the raptured Church already in heaven before the Tribulation begins. But is this interpretation biblically sound, or is it reading a theological position into the text?</p>
+            <p><strong>Let's examine the evidence honestly.</strong></p>
+        </div>
+
+        <h2>The Biblical Text</h2>
+        
+        <p class="verse-ref">Revelation 4:4 (ESV):</p>
+        <blockquote>
+            "Around the throne were twenty-four thrones, and seated on the thrones were twenty-four elders, clothed in white garments, with golden crowns on their heads."
+        </blockquote>
+
+        <h2>The Pre-Trib Argument: 24 Elders = The Church</h2>
+        
+        <p>Those who believe the 24 elders represent the raptured Church point to several characteristics:</p>
+
+        <div class="evidence-grid">
+            <div class="evidence-card">
+                <h4><span class="checkmark">✓</span> They Are Seated on Thrones</h4>
+                <p><strong>Argument:</strong> Believers are promised to reign with Christ (Matthew 19:28, 2 Timothy 2:12)</p>
+                <p>These thrones indicate redeemed humans who will rule with Jesus</p>
+            </div>
+            
+            <div class="evidence-card">
+                <h4><span class="checkmark">✓</span> They Wear White Garments</h4>
+                <p><strong>Argument:</strong> White robes symbolize righteousness throughout Revelation (3:5, 3:18, 19:8)</p>
+                <p>This indicates they are justified believers</p>
+            </div>
+            
+            <div class="evidence-card">
+                <h4><span class="checkmark">✓</span> They Have Golden Crowns (Stephanos)</h4>
+                <p><strong>Argument:</strong> The Greek word "stephanos" refers to victory/reward crowns given to believers</p>
+                <p>This is distinct from "diadema" (royal crowns) and indicates earned rewards</p>
+            </div>
+            
+            <div class="evidence-card">
+                <h4><span class="checkmark">✓</span> They Worship and Cast Crowns</h4>
+                <p><strong>Argument:</strong> Angels don't receive reward crowns to cast before God's throne</p>
+                <p>This is an act of worship by redeemed humans (Revelation 4:10-11)</p>
+            </div>
+            
+            <div class="evidence-card">
+                <h4><span class="checkmark">✓</span> The Number 24</h4>
+                <p><strong>Argument:</strong> 12 tribes (OT) + 12 apostles (NT) = 24</p>
+                <p>Represents the complete people of God throughout history</p>
+            </div>
+            
+            <div class="evidence-card">
+                <h4><span class="checkmark">✓</span> They Appear Before Tribulation</h4>
+                <p><strong>Argument:</strong> Revelation 4-5 shows them in heaven before chapter 6 begins the judgments</p>
+                <p>This places the Church in heaven pre-tribulation</p>
+            </div>
+        </div>
+
+        <h3>1. They Are Seated on Thrones</h3>
+        
+        <p class="verse-ref">Revelation 4:4:</p>
+        <blockquote>
+            "Around the throne were twenty-four thrones, and seated on the thrones were twenty-four elders..."
+        </blockquote>
+        
+        <h4>The Argument FOR Church Identity:</h4>
+        <ul>
+            <li><strong>Jesus' promise</strong> (Matthew 19:28): "You who have followed me will also sit on twelve thrones, judging the twelve tribes of Israel"</li>
+            <li><strong>Paul's teaching</strong> (2 Timothy 2:12): "If we endure, we will also reign with him"</li>
+            <li><strong>Revelation 3:21</strong>: "The one who conquers, I will grant him to sit with me on my throne"</li>
+            <li><strong>Therefore</strong>: These must be redeemed humans exercising their promised authority</li>
+        </ul>
+        
+        <h4>The Counter-Argument:</h4>
+        <ul>
+            <li>Angels also have thrones and authority in heaven (Daniel 7:9-10, Colossians 1:16)</li>
+            <li>Being enthroned doesn't automatically mean you're a raptured believer</li>
+            <li>The specific timing of when believers receive thrones isn't stated here</li>
+        </ul>
+
+        <h3>2. They Wear White Garments</h3>
+        
+        <h4>The Argument FOR Church Identity:</h4>
+        <ul>
+            <li><strong>Revelation 3:5</strong>: "The one who conquers will be clothed thus in white garments"</li>
+            <li><strong>Revelation 3:18</strong>: Jesus tells believers to buy "white garments"</li>
+            <li><strong>Revelation 19:8</strong>: "Fine linen, bright and pure—the righteous deeds of the saints"</li>
+            <li><strong>Therefore</strong>: White robes = righteousness = redeemed believers</li>
+        </ul>
+        
+        <h4>The Counter-Argument:</h4>
+        <ul>
+            <li><strong>Angels also wear white</strong>:
+                <ul>
+                    <li>Mark 16:5: Angel at the tomb "dressed in a white robe"</li>
+                    <li>John 20:12: "Two angels in white" at Jesus' tomb</li>
+                    <li>Acts 1:10: "Two men stood by them in white robes" (angels)</li>
+                </ul>
+            </li>
+            <li>White garments in Scripture aren't exclusive to saved humans</li>
+            <li>They can represent purity and holiness in general</li>
+        </ul>
+
+        <h3>3. They Wear Golden Crowns (Stephanos)</h3>
+        
+        <p class="verse-ref">Revelation 4:4:</p>
+        <blockquote>
+            "...with golden crowns [stephanos] on their heads."
+        </blockquote>
+        
+        <div class="info-box">
+            <h4>Greek Vocabulary:</h4>
+            <ul>
+                <li><strong>Stephanos (στέφανος)</strong> = Victor's crown, reward crown, wreath</li>
+                <li><strong>Diadema (διάδημα)</strong> = Royal crown, ruling crown</li>
+            </ul>
+        </div>
+        
+        <h4>The Argument FOR Church Identity:</h4>
+        <p><strong>Stephanos is the reward crown given to faithful believers:</strong></p>
+        <ul>
+            <li>1 Corinthians 9:25: "They do it to receive a perishable wreath [stephanos], but we an imperishable"</li>
+            <li>2 Timothy 4:8: "There is laid up for me the crown [stephanos] of righteousness"</li>
+            <li>James 1:12: "He will receive the crown [stephanos] of life"</li>
+            <li>1 Peter 5:4: "You will receive the unfading crown [stephanos] of glory"</li>
+            <li>Revelation 2:10: "Be faithful unto death, and I will give you the crown [stephanos] of life"</li>
+        </ul>
+        <p><strong>Therefore</strong>: These are victory crowns earned by believers, not crowns worn by angels</p>
+        
+        <h4>The Counter-Argument:</h4>
+        <ul>
+            <li><strong>Stephanos isn't always a reward crown in Revelation:</strong>
+                <ul>
+                    <li>Revelation 6:2: Rider on white horse "was given a crown [stephanos]" (probably not a saved human)</li>
+                    <li>Revelation 9:7: Locusts with "what looked like crowns [stephanos]" (definitely not saved humans)</li>
+                    <li>Revelation 12:1: Woman with "a crown [stephanos] of twelve stars" (symbolic)</li>
+                </ul>
+            </li>
+            <li>In apocalyptic literature, stephanos can be used symbolically for authority</li>
+            <li>Not every stephanos in Revelation is a believer's reward</li>
+        </ul>
+
+        <h3>4. They Worship and Cast Their Crowns</h3>
+        
+        <p class="verse-ref">Revelation 4:10-11:</p>
+        <blockquote>
+            "The twenty-four elders fall down before him who is seated on the throne and worship him who lives forever and ever. They cast their crowns before the throne, saying, 'Worthy are you, our Lord and God, to receive glory and honor and power, for you created all things, and by your will they existed and were created.'"
+        </blockquote>
+        
+        <h4>The Argument FOR Church Identity:</h4>
+        <ul>
+            <li>Angels don't receive crowns as rewards that they can then cast before God</li>
+            <li>This is an act of humble worship by those who <strong>earned</strong> crowns and now acknowledge God's supremacy</li>
+            <li>They're saying: "Our crowns/achievements are nothing compared to Your glory"</li>
+            <li><strong>Therefore</strong>: Must be redeemed humans worshiping with their rewards</li>
+        </ul>
+        
+        <h4>The Counter-Argument:</h4>
+        <ul>
+            <li>Angels also worship God continually (Isaiah 6:2-3, Revelation 4:8, 5:11-12)</li>
+            <li>If stephanos can be symbolic authority (not just rewards), angels could "cast" symbolic crowns</li>
+            <li>The act of worship doesn't definitively prove human identity</li>
+        </ul>
+
+        <h3>5. They Sing a "New Song" About Redemption (Maybe)</h3>
+        
+        <div class="warning-box">
+            <h4><span class="cross">✗</span> Critical Textual Problem Here!</h4>
+            <p>This is where the argument gets complicated due to manuscript variants.</p>
+        </div>
+        
+        <p class="verse-ref">Revelation 5:9-10 - Two Different Readings:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Manuscript Tradition</th>
+                    <th>Reading</th>
+                    <th>Translation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Later Manuscripts</strong><br>(Textus Receptus)</td>
+                    <td>KJV/NKJV</td>
+                    <td>"You have redeemed <strong>us</strong>... and made <strong>us</strong> kings and priests... and <strong>we</strong> shall reign"</td>
+                </tr>
+                <tr>
+                    <td><strong>Earlier, Better Manuscripts</strong><br>(Critical Text)</td>
+                    <td>ESV/NIV/NASB</td>
+                    <td>"You ransomed <strong>people</strong>... and made <strong>them</strong> a kingdom and priests... <strong>they</strong> shall reign"</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h4>If It Says "US" and "WE" (KJV/NKJV):</h4>
+        <ul>
+            <li>The elders are singing about <strong>their own redemption</strong></li>
+            <li>"You ransomed <strong>us</strong> by your blood... made <strong>us</strong> a kingdom"</li>
+            <li><strong>Strong evidence</strong> they are redeemed humans from all nations</li>
+            <li><strong>This would nearly settle the debate</strong> in favor of "elders = Church"</li>
+        </ul>
+        
+        <h4>If It Says "THEM" and "THEY" (ESV/NIV/NASB):</h4>
+        <ul>
+            <li>The elders are singing about <strong>others'</strong> redemption</li>
+            <li>"You ransomed <strong>people</strong>... made <strong>them</strong> a kingdom"</li>
+            <li>They could be angels singing about humanity's redemption</li>
+            <li><strong>This weakens the argument</strong> that they are redeemed humans</li>
+        </ul>
+        
+        <div class="danger-box">
+            <h4>The Scholarly Consensus:</h4>
+            <p><strong>Most modern textual scholars prefer "them/they" based on:</strong></p>
+            <ul>
+                <li>Earlier manuscript evidence (Codex Sinaiticus, Codex Alexandrinus)</li>
+                <li>More diverse geographical attestation</li>
+                <li>Harder reading (scribes would more likely change "them" to "us" for theological reasons)</li>
+            </ul>
+            <p><strong>Critical Greek texts (NA28, UBS5) read "them/they" not "us/we"</strong></p>
+            <p><strong>This undermines the strongest argument for "elders = raptured Church"</strong></p>
+        </div>
+
+        <h3>6. The Number 24 = Old Testament + New Testament</h3>
+        
+        <h4>The Argument FOR Church Identity:</h4>
+        <p><strong>Symbolic Math:</strong></p>
+        <ul>
+            <li><strong>12 tribes of Israel</strong> = Old Testament people of God</li>
+            <li><strong>12 apostles</strong> = New Testament Church</li>
+            <li><strong>12 + 12 = 24</strong></li>
+            <li><strong>Therefore</strong>: The 24 elders represent the complete people of God (OT saints + NT Church)</li>
+        </ul>
+        
+        <h4>The Counter-Argument:</h4>
+        <p><strong>Alternative Meaning:</strong></p>
+        <ul>
+            <li><strong>1 Chronicles 24:1-19</strong>: David organized the priesthood into <strong>24 divisions</strong></li>
+            <li>24 courses of priests who served in the Temple in rotation</li>
+            <li><strong>Therefore</strong>: The 24 elders could represent the <strong>complete heavenly priesthood</strong></li>
+            <li>Angelic or symbolic beings who serve before God's throne</li>
+            <li>This fits the priestly imagery in Revelation (incense, prayers, worship)</li>
+        </ul>
+        
+        <p><strong>The problem:</strong> The number 24 can support multiple interpretations. It's not definitive proof.</p>
+
+        <h3>7. They Appear in Heaven BEFORE the Tribulation Judgments</h3>
+        
+        <h4>Timeline in Revelation:</h4>
+        <ul>
+            <li><strong>Chapters 1-3</strong>: Letters to the seven churches (Church on earth)</li>
+            <li><strong>Chapter 4:1</strong>: "After this..." - Scene shifts to heaven</li>
+            <li><strong>Chapter 4:4</strong>: 24 elders already seated in heaven</li>
+            <li><strong>Chapters 6-18</strong>: Tribulation judgments unfold on earth</li>
+        </ul>
+        
+        <h4>The Argument FOR Pre-Trib Rapture:</h4>
+        <ul>
+            <li>The Church is mentioned repeatedly in chapters 1-3</li>
+            <li>The word "church" (ekklesia) disappears after Revelation 3</li>
+            <li>The 24 elders (representing Church) are <strong>already in heaven</strong> before judgments begin</li>
+            <li><strong>Therefore</strong>: The Church was raptured between chapters 3 and 4</li>
+        </ul>
+        
+        <h4>The Counter-Argument:</h4>
+        <ul>
+            <li>This assumes the 24 elders ARE the Church (which we're trying to prove)</li>
+            <li><strong>Circular reasoning</strong>: "Elders = Church, therefore Church is raptured; Church is raptured, therefore elders = Church"</li>
+            <li>The absence of the word "church" doesn't prove the Church isn't present</li>
+            <li>"Saints" are mentioned during the Tribulation (Revelation 13:7, 14:12)</li>
+            <li>Revelation is apocalyptic literature, not strictly chronological</li>
+        </ul>
+
+        <h2>The Problems with This Interpretation</h2>
+
+        <div class="for-against">
+            <div class="against-card">
+                <h3><span class="cross">✗</span> Problem #1: No Explicit Statement</h3>
+                <ul>
+                    <li>Nowhere does Revelation say "the 24 elders are the Church"</li>
+                    <li>This is an <strong>inference</strong>, not a clear statement</li>
+                    <li>We're reading this meaning <strong>into</strong> the text (eisegesis)</li>
+                    <li>The text simply calls them "elders" without further explanation</li>
+                </ul>
+            </div>
+            
+            <div class="against-card">
+                <h3><span class="cross">✗</span> Problem #2: Textual Variant Issue</h3>
+                <ul>
+                    <li>The strongest evidence (Revelation 5:9-10) depends on "us/we"</li>
+                    <li>Better manuscripts read "them/they"</li>
+                    <li>This significantly weakens the argument</li>
+                    <li>Can't build doctrine on disputed readings</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Problem #3: They Function Like Angels</h3>
+        
+        <p class="verse-ref">Revelation 5:8:</p>
+        <blockquote>
+            "And when he had taken the scroll, the four living creatures and the twenty-four elders fell down before the Lamb, each holding a harp, and golden bowls full of incense, <strong>which are the prayers of the saints</strong>."
+        </blockquote>
+        
+        <div class="warning-box">
+            <h4>The Interpretive Problem:</h4>
+            <ul>
+                <li>The elders present "the prayers of <strong>the saints</strong>" (others, not themselves)</li>
+                <li>This is a priestly/angelic function (see Luke 1:10-11, Tobit 12:15)</li>
+                <li><strong>If the elders ARE the saints, why are they presenting the prayers OF the saints?</strong></li>
+                <li>This suggests they are <strong>distinct from</strong> the saints on earth</li>
+            </ul>
+        </div>
+        
+        <p class="verse-ref">Revelation 7:13-14:</p>
+        <blockquote>
+            "Then one of the elders addressed me, saying, 'Who are these, clothed in white robes, and from where have they come?' I said to him, 'Sir, you know.' And he said to me, '<strong>These are the ones coming out of the great tribulation</strong>. They have washed their robes and made them white in the blood of the Lamb.'"
+        </blockquote>
+        
+        <div class="warning-box">
+            <h4>Another Problem:</h4>
+            <ul>
+                <li>An elder explains to John about <strong>Tribulation saints</strong></li>
+                <li>He speaks of "these" (others) as if distinct from himself</li>
+                <li>If the elders ARE raptured believers, why would John not recognize them?</li>
+                <li>Why would the elder speak about tribulation saints as if they're a different group?</li>
+            </ul>
+        </div>
+
+        <h3>Problem #4: When Were They Raptured?</h3>
+        
+        <div class="info-box">
+            <h4>The Chronological Question:</h4>
+            <p>If the 24 elders are the raptured Church, <strong>when did the rapture happen?</strong></p>
+            <ul>
+                <li>They're already in heaven in Revelation 4-5</li>
+                <li>But Revelation hasn't described a rapture yet</li>
+                <li>The resurrection of martyrs is described in <strong>Revelation 20:4-6</strong> (after the Tribulation)</li>
+                <li>No rapture is described between chapters 3 and 4</li>
+            </ul>
+            <p><strong>This creates a chronological problem for the interpretation.</strong></p>
+        </div>
+
+        <h3>Problem #5: Circular Reasoning</h3>
+        
+        <div class="danger-box">
+            <h4>The Logical Fallacy:</h4>
+            <p><strong>Circular Argument:</strong></p>
+            <ol>
+                <li>"The 24 elders represent the raptured Church"</li>
+                <li>"How do you know?"</li>
+                <li>"Because they're in heaven before the Tribulation"</li>
+                <li>"But how do you know the Church is raptured before the Tribulation?"</li>
+                <li>"Because the 24 elders (the Church) are in heaven in chapter 4"</li>
+            </ol>
+            <p><strong>You can't use the elders to prove pre-trib if you first have to assume pre-trib to identify the elders as the Church.</strong></p>
+            <p>This is <strong>begging the question</strong> - assuming what you're trying to prove.</p>
+        </div>
+
+        <h2>Alternative Interpretations</h2>
+
+        <div class="evidence-grid">
+            <div class="evidence-card">
+                <h4><span class="question">?</span> Option 1: Angelic Council</h4>
+                <p>The 24 elders are <strong>high-ranking angels</strong> who serve in God's heavenly court</p>
+                <ul>
+                    <li>Similar to angelic councils in Jewish apocalyptic literature</li>
+                    <li>They present human prayers but are not themselves humans</li>
+                    <li>24 represents complete heavenly priesthood</li>
+                </ul>
+            </div>
+            
+            <div class="evidence-card">
+                <h4><span class="question">?</span> Option 2: Symbolic Representatives</h4>
+                <p>The 24 elders represent <strong>all the redeemed</strong> symbolically, not literally</p>
+                <ul>
+                    <li>Representative figures, like the "great cloud of witnesses"</li>
+                    <li>Revelation is highly symbolic; these could be symbolic too</li>
+                    <li>Not meant to be pressed for literal identification</li>
+                </ul>
+            </div>
+            
+            <div class="evidence-card">
+                <h4><span class="question">?</span> Option 3: Old Testament Saints</h4>
+                <p>The 24 elders are <strong>OT believers</strong> already in heaven</p>
+                <ul>
+                    <li>Abraham, Moses, David, the prophets</li>
+                    <li>The NT Church hasn't been raptured yet</li>
+                    <li>Fits a mid-trib or post-trib view</li>
+                </ul>
+            </div>
+            
+            <div class="evidence-card">
+                <h4><span class="question">?</span> Option 4: Composite/Mixed</h4>
+                <p>Elements of both human and angelic representation</p>
+                <ul>
+                    <li>Symbolic of both angelic and human worship</li>
+                    <li>Not meant to be precisely identified</li>
+                    <li>Apocalyptic imagery often defies literal categorization</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>What We CAN Say with Confidence</h2>
+        
+        <div class="success-box">
+            <h3>Certainties:</h3>
+            <ul>
+                <li><span class="checkmark">✓</span> <strong>24 elders exist in God's throne room</strong> (Revelation 4:4)</li>
+                <li><span class="checkmark">✓</span> <strong>They worship God</strong> (Revelation 4:10-11, 5:8-14)</li>
+                <li><span class="checkmark">✓</span> <strong>They are clothed in white with crowns</strong> (Revelation 4:4)</li>
+                <li><span class="checkmark">✓</span> <strong>They appear before the Tribulation judgments begin</strong> (Revelation 4-5)</li>
+                <li><span class="checkmark">✓</span> <strong>They serve priestly functions</strong> (presenting prayers, worship)</li>
+            </ul>
+        </div>
+        
+        <div class="warning-box">
+            <h3>Uncertainties:</h3>
+            <ul>
+                <li><span class="question">?</span> <strong>Are they human or angelic?</strong> - Text doesn't explicitly say</li>
+                <li><span class="question">?</span> <strong>If human, when were they raptured/resurrected?</strong> - Not stated</li>
+                <li><span class="question">?</span> <strong>Do they represent the Church specifically?</strong> - Inference, not explicit</li>
+                <li><span class="question">?</span> <strong>Or all the redeemed throughout history?</strong> - Possible</li>
+                <li><span class="question">?</span> <strong>Or are they symbolic/angelic?</strong> - Also possible</li>
+            </ul>
+        </div>
+
+        <h2>The Honest Assessment</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Claim</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>"The 24 elders are explicitly identified as the Church"</td>
+                    <td><span class="cross">✗</span> FALSE - Never stated in Scripture</td>
+                </tr>
+                <tr>
+                    <td>"All scholars agree the 24 elders are the Church"</td>
+                    <td><span class="cross">✗</span> FALSE - Heavily debated</td>
+                </tr>
+                <tr>
+                    <td>"The evidence definitively proves they're raptured believers"</td>
+                    <td><span class="cross">✗</span> FALSE - Evidence is circumstantial and disputed</td>
+                </tr>
+                <tr>
+                    <td>"This proves pre-trib rapture"</td>
+                    <td><span class="cross">✗</span> FALSE - Involves circular reasoning</td>
+                </tr>
+                <tr>
+                    <td>"It's a possible interpretation"</td>
+                    <td><span class="checkmark">✓</span> TRUE - Can be argued from the text</td>
+                </tr>
+                <tr>
+                    <td>"It has some supporting evidence"</td>
+                    <td><span class="checkmark">✓</span> TRUE - Crowns, robes, worship</td>
+                </tr>
+                <tr>
+                    <td>"It also has significant problems"</td>
+                    <td><span class="checkmark">✓</span> TRUE - Textual, logical, chronological issues</td>
+                </tr>
+                <tr>
+                    <td>"Honest Christians can disagree on this"</td>
+                    <td><span class="checkmark">✓</span> TRUE - It's a debated interpretive question</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Better Arguments for Pre-Trib Rapture</h2>
+        
+        <div class="info-box">
+            <p>If you believe in a pre-tribulation rapture, <strong>don't rely primarily on the 24 elders argument</strong>. Stronger arguments include:</p>
+            <ul>
+                <li><strong>1 Thessalonians 5:9</strong>: "God has not destined us for wrath"</li>
+                <li><strong>Revelation 3:10</strong>: "I will keep you from the hour of trial"</li>
+                <li><strong>The pattern of Noah and Lot</strong>: Removal before judgment</li>
+                <li><strong>The distinction between Rapture and Second Coming</strong>: Different events</li>
+                <li><strong>The Jewish focus of Daniel's 70th week</strong>: Time of Jacob's trouble</li>
+            </ul>
+            <p>These are more direct and less dependent on disputed interpretations.</p>
+        </div>
+
+        <h2>Conclusion: The Bottom Line</h2>
+        
+        <div class="conclusion-box">
+            <h3>Can the 24 Elders Represent the Church?</h3>
+            <p style="font-size: 1.2em; color: var(--accent-yellow);"><strong>Maybe. It's a possible interpretation.</strong></p>
+            
+            <h3 style="margin-top: 20px;">Do They Definitively Prove the Church is Raptured Before the Tribulation?</h3>
+            <p style="font-size: 1.2em; color: var(--accent-red);"><strong>No. The evidence is not conclusive.</strong></p>
+            
+            <h3 style="margin-top: 20px;">Is This a Strong Primary Argument for Pre-Trib Rapture?</h3>
+            <p style="font-size: 1.2em; color: var(--accent-orange);"><strong>No. It's suggestive at best, problematic at worst.</strong></p>
+            
+            <hr style="margin: 30px 0; border: 1px solid var(--border);">
+            
+            <h3>The Wise Approach:</h3>
+            <ul style="font-size: 1.1em;">
+                <li><span class="checkmark">✓</span> <strong>Acknowledge it's debated</strong> - Don't present it as certain</li>
+                <li><span class="checkmark">✓</span> <strong>Note the textual problems</strong> - Be honest about Revelation 5:9-10</li>
+                <li><span class="checkmark">✓</span> <strong>Recognize alternative views</strong> - Angels, symbols, OT saints</li>
+                <li><span class="checkmark">✓</span> <strong>Avoid circular reasoning</strong> - Don't use elders to prove what you assumed to identify them</li>
+                <li><span class="checkmark">✓</span> <strong>Use as supplementary, not primary</strong> - If at all</li>
+                <li><span class="checkmark">✓</span> <strong>Focus on clearer passages</strong> - Build your case on solid ground</li>
+            </ul>
+            
+            <hr style="margin: 30px 0; border: 1px solid var(--border);">
+            
+            <h3>What Really Matters:</h3>
+            <p style="font-size: 1.1em;">Whether the 24 elders are the Church, angels, symbolic figures, or OT saints, <strong>the doctrine of the Rapture doesn't rise or fall on this identification</strong>.</p>
+            <p style="font-size: 1.1em;">It's an interesting detail in apocalyptic literature, but not a foundational argument for any position on rapture timing.</p>
+            <p style="font-size: 1.2em; text-align: center; margin-top: 20px; color: var(--accent-light);"><strong>"The main thing is to keep the main thing the main thing."</strong></p>
+            <p style="text-align: center; margin-top: 10px;">Jesus is coming. Be ready. Live faithfully. That's what matters.</p>
+        </div>
+
+        <div class="success-box" style="margin-top: 40px;">
+            <p class="verse-ref" style="text-align: center; font-size: 1.2em;">Revelation 22:20</p>
+            <blockquote style="text-align: center; font-size: 1.1em;">
+                "He who testifies to these things says, 'Surely I am coming soon.'<br>
+                Amen. Come, Lord Jesus!"
+            </blockquote>
+        </div>
+    </div>
+</body>
+</html>

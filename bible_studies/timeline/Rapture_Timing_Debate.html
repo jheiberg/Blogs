@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rapture Timing Debate: An Honest Examination</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-tertiary: #383838;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --accent: #4a9eff;
+            --accent-light: #6db3ff;
+            --accent-green: #4ade80;
+            --accent-yellow: #fbbf24;
+            --accent-red: #f87171;
+            --border: #404040;
+            --quote-bg: #252525;
+            --quote-border: #4a9eff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: var(--accent-light);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: var(--accent-light);
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: var(--accent);
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: var(--text-primary);
+            font-size: 1.1em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        em {
+            color: var(--accent-light);
+            font-style: italic;
+        }
+        
+        blockquote {
+            background-color: var(--quote-bg);
+            border-left: 4px solid var(--quote-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--text-primary);
+        }
+        
+        .verse-ref {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .highlight-box {
+            background-color: var(--bg-tertiary);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .success-box {
+            background-color: rgba(74, 222, 128, 0.1);
+            border-left: 4px solid var(--accent-green);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background-color: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box {
+            background-color: rgba(74, 158, 255, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: var(--bg-tertiary);
+        }
+        
+        .comparison-table th {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+        
+        .comparison-table td {
+            padding: 12px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        
+        .checkmark {
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+        
+        .cross {
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+        
+        .three-views {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .view-card {
+            background-color: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            transition: border-color 0.3s;
+        }
+        
+        .view-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .view-card h4 {
+            color: var(--accent-light);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            h3 {
+                font-size: 1.2em;
+            }
+            
+            .three-views {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The Rapture Timing Debate: An Honest Examination</h1>
+        
+        <div class="highlight-box">
+            <h3>Is There Proof the Rapture Will Be Before the Tribulation?</h3>
+            <p><strong>The Short Answer:</strong> There is <strong>NO explicit verse</strong> that definitively states the Rapture happens before the Tribulation. However, there are biblical arguments that support a pre-tribulation rapture, as well as arguments for mid-tribulation and post-tribulation positions.</p>
+            <p><strong>This is a secondary issue</strong> - Christians who love the Lord and believe the Bible hold different views on this timing question. It's important to discuss with grace and humility.</p>
+        </div>
+
+        <h2>The Three Main Views</h2>
+        
+        <div class="three-views">
+            <div class="view-card">
+                <h4>1. Pre-Tribulation Rapture</h4>
+                <p><strong>Belief:</strong> The Church is raptured <em>before</em> the 7-year Tribulation begins</p>
+                <p><strong>Timing:</strong> Church Age → Rapture → Tribulation → Second Coming</p>
+            </div>
+            
+            <div class="view-card">
+                <h4>2. Mid-Tribulation Rapture</h4>
+                <p><strong>Belief:</strong> The Church is raptured at the 3.5-year midpoint of the Tribulation</p>
+                <p><strong>Timing:</strong> Church Age → First 3.5 years → Rapture → Great Tribulation → Second Coming</p>
+            </div>
+            
+            <div class="view-card">
+                <h4>3. Post-Tribulation Rapture</h4>
+                <p><strong>Belief:</strong> The Church goes through the Tribulation and is raptured at the end</p>
+                <p><strong>Timing:</strong> Church Age → Tribulation → Rapture/Second Coming (same event)</p>
+            </div>
+        </div>
+
+        <h2>Key Passages About the Rapture</h2>
+        
+        <h3 class="verse-ref">1 Thessalonians 4:16-17</h3>
+        <blockquote>
+            "For the Lord himself will descend from heaven with a cry of command, with the voice of an archangel, and with the sound of the trumpet of God. And the dead in Christ will rise first. Then we who are alive, who are left, will be caught up together with them in the clouds to meet the Lord in the air, and so we will always be with the Lord."
+        </blockquote>
+        
+        <h3 class="verse-ref">1 Corinthians 15:51-52</h3>
+        <blockquote>
+            "Behold! I tell you a mystery. We shall not all sleep, but we shall all be changed, in a moment, in the twinkling of an eye, at the last trumpet. For the trumpet will sound, and the dead will be raised imperishable, and we shall be changed."
+        </blockquote>
+        
+        <div class="warning-box">
+            <p><strong>Important Note:</strong> These passages clearly teach the Rapture <em>will happen</em>, but don't specify WHEN in relation to the Tribulation.</p>
+        </div>
+
+        <h2>Arguments FOR Pre-Tribulation Rapture</h2>
+        
+        <h3>1. The Church is Not Appointed to Wrath</h3>
+        
+        <p class="verse-ref">1 Thessalonians 5:9:</p>
+        <blockquote>
+            "For God has not destined us for wrath, but to obtain salvation through our Lord Jesus Christ."
+        </blockquote>
+        
+        <p class="verse-ref">1 Thessalonians 1:10:</p>
+        <blockquote>
+            "...and to wait for his Son from heaven, whom he raised from the dead, Jesus who delivers us from <strong>the wrath to come</strong>."
+        </blockquote>
+        
+        <h4>Pre-Trib Argument:</h4>
+        <ul>
+            <li>The Tribulation is a time of God's wrath being poured out</li>
+            <li>The Church is promised deliverance from wrath</li>
+            <li>Therefore, the Church won't be present during the Tribulation</li>
+        </ul>
+        
+        <h4>Counter-Argument:</h4>
+        <ul>
+            <li>God can protect His people during wrath (Israel in Egypt during plagues)</li>
+            <li>"Wrath" may refer to eternal damnation, not Tribulation</li>
+            <li>Believers are promised tribulation in general (John 16:33)</li>
+        </ul>
+
+        <h3>2. Imminency - Jesus Could Return at Any Moment</h3>
+        
+        <p class="verse-ref">Titus 2:13:</p>
+        <blockquote>
+            "waiting for our blessed hope, the appearing of the glory of our great God and Savior Jesus Christ"
+        </blockquote>
+        
+        <p class="verse-ref">James 5:8-9:</p>
+        <blockquote>
+            "You also, be patient. Establish your hearts, for the coming of the Lord is at hand. Do not grumble against one another, brothers, so that you may not be judged; behold, the Judge is standing at the door."
+        </blockquote>
+        
+        <h4>Pre-Trib Argument:</h4>
+        <ul>
+            <li>The New Testament teaches to watch for Christ's return at any moment</li>
+            <li>No signs need to be fulfilled before the Rapture</li>
+            <li>If the Tribulation must happen first, Christ's return isn't imminent</li>
+        </ul>
+        
+        <h4>Counter-Argument:</h4>
+        <ul>
+            <li>Early Christians expected Christ soon but He hasn't come yet</li>
+            <li>"Imminent" could mean within this generation, not necessarily today</li>
+            <li>Jesus gave signs to watch for (Matthew 24)</li>
+        </ul>
+
+        <h3>3. The Church is Absent in Revelation 4-18</h3>
+        
+        <div class="info-box">
+            <h4>Observation:</h4>
+            <ul>
+                <li>The word "church" (ekklesia) appears 19 times in Revelation 1-3</li>
+                <li>It doesn't appear again until Revelation 22</li>
+                <li>Revelation 4-18 describes the Tribulation</li>
+                <li>The 24 elders (representing the Church) are already in heaven (Revelation 4:4)</li>
+            </ul>
+        </div>
+        
+        <h4>Pre-Trib Argument:</h4>
+        <ul>
+            <li>The Church is mentioned repeatedly before the Tribulation</li>
+            <li>Silent during the Tribulation chapters</li>
+            <li>Reappears after the Tribulation</li>
+            <li>This suggests the Church is raptured before Tribulation begins</li>
+        </ul>
+        
+        <h4>Counter-Argument:</h4>
+        <ul>
+            <li>"Saints" are mentioned during the Tribulation (Revelation 13:7)</li>
+            <li>The absence of the word "church" doesn't prove absence of believers</li>
+            <li>Revelation is symbolic/apocalyptic literature, not necessarily chronological</li>
+        </ul>
+
+        <h3>4. Revelation 3:10 - "Kept from the Hour of Trial"</h3>
+        
+        <blockquote>
+            "Because you have kept my word about patient endurance, I will keep you from the hour of trial that is coming on the whole world, to try those who dwell on the earth."
+        </blockquote>
+        
+        <h4>Pre-Trib Argument:</h4>
+        <ul>
+            <li>"Keep you <strong>from</strong>" (Greek: <em>ek</em> - out of) not just "through"</li>
+            <li>Not just protection during, but removal before</li>
+            <li>"Hour of trial" = the Tribulation</li>
+            <li>Promise: kept from the very time period, not just protected during it</li>
+        </ul>
+        
+        <h4>Counter-Argument:</h4>
+        <ul>
+            <li>"Keep from" could mean protected during (John 17:15 - "keep them from the evil one")</li>
+            <li>This is a promise to one specific church (Philadelphia), not necessarily all churches</li>
+            <li>God has kept people "through" trials before (Daniel in lions' den, three men in furnace)</li>
+        </ul>
+
+        <h3>5. The Restrainer Must Be Removed</h3>
+        
+        <p class="verse-ref">2 Thessalonians 2:6-7:</p>
+        <blockquote>
+            "And you know what is restraining him now so that he may be revealed in his time. For the mystery of lawlessness is already at work. Only he who now restrains it will do so until he is out of the way."
+        </blockquote>
+        
+        <h4>Pre-Trib Argument:</h4>
+        <ul>
+            <li>The Antichrist cannot be revealed until "the restrainer" is removed</li>
+            <li>The restrainer is the Holy Spirit (or the Church indwelt by the Spirit)</li>
+            <li>When the Church is raptured, the restrainer is removed</li>
+            <li>Then the Antichrist can be revealed and the Tribulation begins</li>
+        </ul>
+        
+        <h4>Counter-Argument:</h4>
+        <ul>
+            <li>The restrainer could be human government, the archangel Michael, or something else</li>
+            <li>The Holy Spirit will still be active during the Tribulation (people will be saved)</li>
+            <li>The text doesn't explicitly identify the restrainer as the Church</li>
+        </ul>
+
+        <h3>6. The Jewish Nature of the Tribulation</h3>
+        
+        <p class="verse-ref">Jeremiah 30:7:</p>
+        <blockquote>
+            "Alas! That day is so great there is none like it; it is a time of distress for Jacob; yet he shall be saved out of it."
+        </blockquote>
+        
+        <p class="verse-ref">Daniel 9:24:</p>
+        <blockquote>
+            "Seventy weeks are decreed about <strong>your people</strong> and <strong>your holy city</strong>..."
+        </blockquote>
+        
+        <h4>Pre-Trib Argument:</h4>
+        <ul>
+            <li>Daniel's 70th week is specifically about Israel ("your people")</li>
+            <li>The Tribulation is the "time of Jacob's trouble" - for Israel</li>
+            <li>The Church Age is a parenthesis between the 69th and 70th week</li>
+            <li>The Church must be removed for God to resume His program with Israel</li>
+        </ul>
+        
+        <h4>Counter-Argument:</h4>
+        <ul>
+            <li>God can work with Israel and the Church simultaneously</li>
+            <li>Gentiles are grafted into Israel (Romans 11)</li>
+            <li>Many saints are mentioned during the Tribulation</li>
+        </ul>
+
+        <h3>7. Noah and Lot as Types</h3>
+        
+        <p class="verse-ref">Luke 17:26-30:</p>
+        <blockquote>
+            "Just as it was in the days of Noah, so will it be in the days of the Son of Man... Likewise, just as it was in the days of Lot—they were eating and drinking, buying and selling, planting and building, but on the day when Lot went out from Sodom, fire and sulfur rained from heaven and destroyed them all—so will it be on the day when the Son of Man is revealed."
+        </blockquote>
+        
+        <h4>Pre-Trib Argument:</h4>
+        <ul>
+            <li>Noah was preserved <strong>through</strong> judgment (the flood)</li>
+            <li>Lot was removed <strong>before</strong> judgment fell on Sodom</li>
+            <li>Both are types of God's deliverance</li>
+            <li>The Church (like Lot) will be removed before God's wrath falls</li>
+        </ul>
+        
+        <h4>Counter-Argument:</h4>
+        <ul>
+            <li>These are illustrations, not explicit prophecy about timing</li>
+            <li>Both Noah and Lot saw judgment coming and prepared</li>
+            <li>The parallel could be about suddenness, not timing</li>
+        </ul>
+
+        <h2>Arguments AGAINST Pre-Tribulation Rapture</h2>
+        
+        <h3>1. Jesus Taught the Church Would Face Tribulation</h3>
+        
+        <p class="verse-ref">Matthew 24:29-31:</p>
+        <blockquote>
+            "Immediately <strong>after the tribulation</strong> of those days... they will see the Son of Man coming on the clouds of heaven with power and great glory. And he will send out his angels with a loud trumpet call, and they will gather his elect from the four winds, from one end of heaven to the other."
+        </blockquote>
+        
+        <h4>Post-Trib Argument:</h4>
+        <ul>
+            <li>Jesus says the elect are gathered <strong>after</strong> the tribulation</li>
+            <li>This sounds like the Rapture (trumpet, gathering)</li>
+            <li>If Jesus taught post-trib, that settles it</li>
+        </ul>
+        
+        <h4>Pre-Trib Response:</h4>
+        <ul>
+            <li>This is the Second Coming, not the Rapture (two separate events)</li>
+            <li>"Elect" here could refer to saved Jews during the Tribulation</li>
+            <li>The "tribulation" could refer to general persecution, not specifically the 7-year Tribulation</li>
+        </ul>
+
+        <h3>2. Paul Places the Rapture After the Antichrist</h3>
+        
+        <p class="verse-ref">2 Thessalonians 2:1-3:</p>
+        <blockquote>
+            "Now concerning the coming of our Lord Jesus Christ and our being gathered together to him... Let no one deceive you in any way. For <strong>that day will not come, unless the rebellion comes first, and the man of lawlessness is revealed</strong>, the son of destruction..."
+        </blockquote>
+        
+        <h4>Post/Mid-Trib Argument:</h4>
+        <ul>
+            <li>Paul says the Rapture ("our being gathered") won't happen until after the Antichrist is revealed</li>
+            <li>This contradicts the pre-trib view that the Church is raptured before the Antichrist appears</li>
+            <li>Clear chronological order: apostasy → Antichrist revealed → Rapture</li>
+        </ul>
+        
+        <h4>Pre-Trib Response:</h4>
+        <ul>
+            <li>"That day" refers to the Day of the Lord (Tribulation), not the Rapture</li>
+            <li>Paul is correcting a false teaching that they were already in the Tribulation</li>
+            <li>The Rapture happens first, then these events occur</li>
+        </ul>
+
+        <h3>3. Revelation Shows Saints During the Tribulation</h3>
+        
+        <p class="verse-ref">Revelation 13:7:</p>
+        <blockquote>
+            "Also it was allowed to make war on the <strong>saints</strong> and to conquer them."
+        </blockquote>
+        
+        <p class="verse-ref">Revelation 20:4:</p>
+        <blockquote>
+            "Then I saw thrones, and seated on them were those to whom the authority to judge was committed. Also I saw the souls of those who had been beheaded for the testimony of Jesus and for the word of God, and those who had not worshiped the beast or its image and had not received its mark on their foreheads or their hands. They came to life and reigned with Christ for a thousand years."
+        </blockquote>
+        
+        <h4>Post-Trib Argument:</h4>
+        <ul>
+            <li>There are clearly "saints" during the Tribulation</li>
+            <li>They refuse the mark of the beast and are martyred</li>
+            <li>If the Church is raptured before the Tribulation, who are these saints?</li>
+        </ul>
+        
+        <h4>Pre-Trib Response:</h4>
+        <ul>
+            <li>These are "Tribulation saints" - people saved after the Rapture</li>
+            <li>The 144,000 Jewish evangelists will preach the gospel</li>
+            <li>Many will be saved during the Tribulation, forming a new body of believers</li>
+        </ul>
+
+        <h3>4. The "Last Trumpet" Problem</h3>
+        
+        <p><span class="verse-ref">1 Corinthians 15:52</span>: "at the <strong>last trumpet</strong>"</p>
+        <p><span class="verse-ref">Revelation 11:15</span>: "Then the <strong>seventh</strong> angel blew his trumpet..." (near the end of the Tribulation)</p>
+        
+        <h4>Post-Trib Argument:</h4>
+        <ul>
+            <li>Paul says the Rapture happens at the "last trumpet"</li>
+            <li>Revelation's seventh (last) trumpet is near the end of the Tribulation</li>
+            <li>Therefore, the Rapture is at the end of the Tribulation</li>
+        </ul>
+        
+        <h4>Pre-Trib Response:</h4>
+        <ul>
+            <li>These are different trumpet systems</li>
+            <li>The "last trumpet" in 1 Corinthians is the rapture trumpet (related to Jewish feasts)</li>
+            <li>Revelation's seven trumpets are judgment trumpets</li>
+            <li>Not the same trumpet series</li>
+        </ul>
+
+        <h3>5. Historical Church Position</h3>
+        
+        <h4>Historical Argument:</h4>
+        <ul>
+            <li>The pre-tribulation rapture view is relatively recent (1800s - John Nelson Darby)</li>
+            <li>The early church fathers didn't teach it</li>
+            <li>For 1,800 years, the church generally held a post-tribulation view</li>
+            <li>A new doctrine that wasn't taught for most of church history is suspect</li>
+        </ul>
+        
+        <h4>Pre-Trib Response:</h4>
+        <ul>
+            <li>The early church expected Christ's imminent return</li>
+            <li>Eschatology wasn't fully developed in the early centuries</li>
+            <li>The church also didn't understand justification by faith clearly until the Reformation</li>
+            <li>Later understanding doesn't mean false teaching</li>
+        </ul>
+
+        <h2>The Honest Truth: We Don't Know for Certain</h2>
+        
+        <div class="warning-box">
+            <h3>Why This is a Debated Issue</h3>
+            <ol>
+                <li><strong>No explicit verse</strong> settles the timing question definitively</li>
+                <li><strong>Sincere, godly scholars</strong> disagree on interpretation</li>
+                <li><strong>The same passages</strong> are used to support different views</li>
+                <li><strong>Symbolism in Revelation</strong> makes precise chronology difficult</li>
+                <li><strong>Prophetic texts</strong> often have multiple layers of fulfillment</li>
+            </ol>
+        </div>
+
+        <h2>What We CAN Be Certain About</h2>
+        
+        <div class="success-box">
+            <h3>Things ALL Evangelicals Agree On:</h3>
+            <ul>
+                <li><span class="checkmark">✓</span> <strong>Jesus is coming back</strong> - physically, bodily, visibly</li>
+                <li><span class="checkmark">✓</span> <strong>The Rapture will happen</strong> - believers will be caught up to meet the Lord</li>
+                <li><span class="checkmark">✓</span> <strong>There will be a Tribulation</strong> - a time of unprecedented trouble</li>
+                <li><span class="checkmark">✓</span> <strong>Christ will reign</strong> - He will establish His kingdom</li>
+                <li><span class="checkmark">✓</span> <strong>We should be ready</strong> - live in light of His return</li>
+            </ul>
+            
+            <p class="verse-ref">1 Thessalonians 4:18:</p>
+            <blockquote>
+                "Therefore encourage one another with these words."
+            </blockquote>
+            
+            <ul>
+                <li>The doctrine of the Rapture should <strong>encourage</strong> us</li>
+                <li>It shouldn't divide us over timing details</li>
+                <li>Whether pre, mid, or post-trib, Jesus is coming!</li>
+            </ul>
+        </div>
+
+        <h2>The Problem with Dogmatism</h2>
+        
+        <h3>Why We Should Hold Our Position Humbly</h3>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Reason</th>
+                    <th>Explanation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Godly people disagree</strong></td>
+                    <td>John MacArthur (pre-trib), George Ladd (post-trib), Gleason Archer (mid-trib) - all love Jesus and study Scripture</td>
+                </tr>
+                <tr>
+                    <td><strong>Prophecy is complex</strong></td>
+                    <td>Even Daniel didn't fully understand what he wrote (Daniel 12:8)</td>
+                </tr>
+                <tr>
+                    <td><strong>Full clarity comes later</strong></td>
+                    <td>Some things we see "dimly" now (1 Corinthians 13:12)</td>
+                </tr>
+                <tr>
+                    <td><strong>Unity matters</strong></td>
+                    <td>Jesus prayed for unity (John 17:21)</td>
+                </tr>
+                <tr>
+                    <td><strong>The main thing</strong></td>
+                    <td>Christ's return, not the precise schedule</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Personal Assessment</h2>
+        
+        <h3>Strong Arguments for Pre-Trib</h3>
+        <ul>
+            <li>The promise of deliverance from wrath</li>
+            <li>The Church's absence in Revelation 4-18</li>
+            <li>The distinction between the Rapture and Second Coming</li>
+            <li>The Jewish focus of Daniel's 70th week</li>
+        </ul>
+        
+        <h3>Weaknesses in Pre-Trib</h3>
+        <ul>
+            <li>No explicit statement of pre-trib timing</li>
+            <li>Jesus seems to place gathering after tribulation (Matthew 24:29-31)</li>
+            <li>Paul's statement about the Antichrist being revealed first (2 Thessalonians 2:3)</li>
+            <li>The presence of saints during Tribulation</li>
+        </ul>
+        
+        <div class="info-box">
+            <h3>The Bottom Line</h3>
+            <p><strong>I lean toward pre-tribulation</strong> based on the cumulative weight of arguments, particularly:</p>
+            <ul>
+                <li>God's pattern of removing the righteous before judgment (Noah, Lot)</li>
+                <li>The promise to keep us from the hour of trial (Revelation 3:10)</li>
+                <li>The Church's absence during Tribulation passages</li>
+            </ul>
+            
+            <p><strong>BUT I hold this position humbly</strong> because:</p>
+            <ul>
+                <li>The Bible doesn't explicitly state it</li>
+                <li>Good Christians disagree</li>
+                <li>I could be wrong</li>
+                <li>It's not a salvation issue</li>
+            </ul>
+        </div>
+
+        <h2>Practical Application</h2>
+        
+        <h3>What Should We Do?</h3>
+        
+        <h4>1. Be Ready at All Times</h4>
+        <ul>
+            <li>Whether Jesus comes before, during, or after the Tribulation, be prepared</li>
+            <li>Live holy lives (1 John 3:2-3)</li>
+            <li>Watch and pray (Matthew 24:42)</li>
+        </ul>
+        
+        <h4>2. Don't Divide Over This</h4>
+        <ul>
+            <li>This is a secondary issue, not a primary doctrine</li>
+            <li>Extend grace to those who hold different views</li>
+            <li>Focus on what we agree on</li>
+        </ul>
+        
+        <h4>3. Study for Yourself</h4>
+        <ul>
+            <li>Don't just accept what others say</li>
+            <li>Read the passages carefully</li>
+            <li>Pray for wisdom (James 1:5)</li>
+        </ul>
+        
+        <h4>4. Keep the Main Thing the Main Thing</h4>
+        <ul>
+            <li>Jesus is coming back - that's the point</li>
+            <li>The gospel needs to be preached - that's urgent</li>
+            <li>We need to be faithful - that's our call</li>
+        </ul>
+        
+        <h4>5. Be Prepared for Either</h4>
+        <ul>
+            <li>If pre-trib: Be ready to be raptured any moment</li>
+            <li>If mid/post-trib: Be prepared to endure persecution faithfully</li>
+            <li>Either way: Live for Christ now</li>
+        </ul>
+
+        <h2>Conclusion</h2>
+        
+        <div class="highlight-box">
+            <p><strong>The Question:</strong> Is there proof the Rapture is before the Tribulation?</p>
+            
+            <p><strong>The Answer:</strong> There are good <strong>arguments</strong> for it, but no explicit <strong>proof</strong>. The Bible teaches the Rapture will happen and describes the Tribulation, but doesn't definitively state the precise timing relationship.</p>
+        </div>
+        
+        <h3>What Matters Most:</h3>
+        <ul>
+            <li><strong>Jesus is coming</strong> - be ready</li>
+            <li><strong>Live faithfully</strong> - whether He comes today or you face tribulation</li>
+            <li><strong>Share the gospel</strong> - time is short</li>
+            <li><strong>Love other believers</strong> - even when you disagree on timing</li>
+        </ul>
+        
+        <div class="success-box">
+            <p class="verse-ref">Revelation 22:20:</p>
+            <blockquote>
+                "He who testifies to these things says, 'Surely I am coming soon.' Amen. Come, Lord Jesus!"
+            </blockquote>
+            
+            <h3 style="margin-top: 20px; text-align: center; color: var(--accent-light);">
+                Whether He comes before, during, or after the Tribulation -<br>
+                <span style="font-size: 1.3em;">Come, Lord Jesus!</span>
+            </h3>
+        </div>
+    </div>
+</body>
+</html>
